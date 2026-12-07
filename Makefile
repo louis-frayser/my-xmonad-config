@@ -1,29 +1,16 @@
-PATH=/usr/bin
-TARGET=xmonad-x86_64-linux
-OBJS=*.o lib/*.o *.hi lib/*.hi
-BAK=*~ */*~
-all: check restart
+TARGET=xmonad
+SRCS=xmonad.hs lib/*.hs
 
-restart: ${TARGET}
-	./${TARGET} --restart
-	sleep 2
-	@echo done
+check: 
+	if [ -e ${TARGET} ] ;\
+	then ./${TARGET} --recompile ;\
+	else ./build ;\
+	fi
 
-check: ${TARGET}
-	@clear 
-	ghc -ilib -o ${TARGET} xmonad.hs
-	pidof xmessage && killall xmessage; true
-	./${TARGET} --recompile
-	cp -pv ${TARGET} ${HOME}/.local/bin/xmonad
-clean:
-	@for x in ${BAK} *.out ${OBJS} ; \
-	   do if [ -e $$x ] ; then rm -v  $$x ; fi; done
 
+${TARGET} : build ${SRCS}
+	./build
+	
+	
 install:
-	cp -pv ${TARGET} ${HOME}/.local/bin/xmonad
-
-clobber: clean
-	@find . -name "*.swp" -exec rm -v "{}" \;
-
-wc:
-	@find . \( -name test -o -name scripts \) -prune -o -name "*.hs" -exec wc -l {} + |sort -n
+	install -m 755 /home/haskell/.config/xmonad/xmonad /usr/local/bin/xmonad

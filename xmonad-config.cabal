@@ -1,0 +1,28 @@
+cabal-version:       2.4
+name:                xmonad-config
+version:             0.1.0.0
+
+executable xmonad
+  main-is:             xmonad.hs
+  
+  -- 1. Tell Stack to look in both the root folder and the lib folder
+  hs-source-dirs:      ., lib
+  
+  -- 2. List your custom modules so Stack knows to compile them
+  other-modules:       MyController
+                       MyViews
+                       KeyDefs
+                       MyKbFunctions
+                       
+  -- 3. Expose the hidden packages and system dependencies
+  build-depends:       base,
+                       directory,
+                       process,
+                       xmonad,
+                       xmonad-contrib,
+                       X11,
+                       data-default-class,
+                       containers,
+                       unix
+                       
+  default-language:    Haskell2010
