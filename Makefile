@@ -1,16 +1,17 @@
-TARGET=xmonad
-SRCS=xmonad.hs lib/*.hs
+TARGET = xmonad
+SRCS = xmonad.hs $(wildcard lib/*.hs)
 
-check: 
-	if [ -e ${TARGET} ] ;\
-	then ./${TARGET} --recompile ;\
-	else ./build ;\
+.PHONY: all check pull
+
+all: $(TARGET)
+
+$(TARGET): $(SRCS)
+	@if [ -x "./$(TARGET)" ]; then \
+		./$(TARGET) --recompile; \
+	else \
+		./build; \
 	fi
 
-
-${TARGET} : build ${SRCS}
-	./build
-	
-	
-install:
-	install -m 755 /home/haskell/.config/xmonad/xmonad /usr/local/bin/xmonad
+pull:
+	git pull --ff-only
+	$(MAKE) $(TARGET)
